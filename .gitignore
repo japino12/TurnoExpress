@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+*.class
+target/
+.idea/
+.vscode/
+*.log
+*.pem
+*.key

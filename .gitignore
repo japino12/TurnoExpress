@@ -8,3 +8,14 @@ target/
 *.log
 *.pem
 *.key
+logs/
+backups/
+*.sql.gz
+*.p12
+*.jks
+
+# Copias de bases de datos: solo se versiona el esquema inicial.
+*.sql
+!/schema.sql
+*.dump
+*.bak

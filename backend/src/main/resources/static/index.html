@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TurnoExpress | Reserva tu tiempo</title>
+  <meta name="description" content="Encuentra negocios, consulta horarios y reserva citas en TurnoExpress.">
+  <link rel="stylesheet" href="/turnoexpress.css">
+  <script src="/turnoexpress.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Ir al contenido</a>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">T<span></span></span>Turno<span>Express</span></a>
+      <nav aria-label="Navegación principal" class="navigation">
+        <a href="#inicio" data-view="inicio">Explorar</a>
+        <a href="#citas" data-view="citas">Mis citas</a>
+        <a href="#negocios" data-view="negocios">Mi negocio</a>
+      </nav>
+      <div class="account"><span id="account-name" hidden></span><button class="button button-small" id="account-button" type="button">Iniciar sesión</button></div>
+    </div>
+  </header>
+  <main id="contenido" tabindex="-1">
+    <section id="inicio" class="view">
+      <div class="hero">
+        <div class="hero-main">
+          <p class="eyebrow"><span class="status-dot"></span> Tu agenda, a tu ritmo</p>
+          <h1>Menos espera.<br><span>Más tiempo para ti.</span></h1>
+          <p class="hero-description">Encuentra servicios, elige un horario disponible y reserva en cuestión de minutos.</p>
+          <form id="search-form" class="search-box" role="search">
+            <label for="search" class="sr-only">Nombre del negocio</label><span class="search-icon" aria-hidden="true"></span>
+            <input id="search" type="search" placeholder="¿Qué negocio estás buscando?" maxlength="150">
+            <button class="button" type="submit">Buscar</button>
+          </form>
+        </div>
+        <div class="hero-graphic" aria-hidden="true">
+          <div class="calendar-art">
+            <div class="calendar-top"><div class="small-brand">T</div><div><strong>Tu próxima cita</strong><small>Ejemplo de agenda</small></div><div class="art-check">✓</div></div>
+            <div class="calendar-month"><strong>Tu semana</strong><span>‹ &nbsp; ›</span></div>
+            <div class="calendar-grid"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span><b>12</b><b>13</b><b>14</b><b class="selected-day">15</b><b>16</b><b>17</b><b>18</b></div>
+            <div class="art-event"><span class="event-time">10:00</span><div><strong>Tu servicio</strong><small>Horario reservado</small></div><span class="art-check">✓</span></div>
+          </div>
+          <div class="floating-note"><span class="mini-check">✓</span><div><strong>Sin filas</strong><small>Tu tiempo es tuyo.</small></div></div>
+        </div>
+      </div>
+      <div class="content-wrap" id="explorar">
+        <div class="section-head"><div><h2>Encuentra un negocio</h2><p>Explora los establecimientos disponibles en TurnoExpress.</p></div><button id="refresh-business" class="button secondary" type="button">Actualizar</button></div>
+        <div id="business-list" class="business-grid" aria-live="polite"></div>
+        <button id="more-business" type="button" class="button secondary more" hidden>Ver más negocios</button>
+      </div>
+    </section>
+    <section id="citas" class="view content-wrap page" hidden>
+      <div class="section-head"><div><p class="eyebrow">Mi cuenta</p><h1>Mis citas</h1><p>Consulta las reservas que has realizado y su estado.</p></div><a href="#inicio" class="button">Nueva reserva</a></div>
+      <div id="appointments" class="list-stack" aria-live="polite"></div><button class="button secondary more" id="more-appointments" hidden>Ver más citas</button>
+    </section>
+    <section id="negocios" class="view content-wrap page" hidden>
+      <div class="section-head"><div><p class="eyebrow">Espacio de trabajo</p><h1>Mi negocio</h1><p>Consulta y organiza las citas de tus establecimientos.</p></div></div>
+      <div id="owner-content" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer><div class="footer-inner"><span class="brand footer-brand">Turno<span>Express</span></span><span>Gestiona tu tiempo, a tu manera.</span><span>Proyecto de desarrollo local</span></div></footer>
+  <dialog id="auth-dialog" class="dialog auth-dialog" aria-labelledby="auth-title">
+    <div class="dialog-heading"><div><p class="eyebrow">Tu cuenta</p><h2 id="auth-title">Inicia sesión</h2></div><button class="close" type="button" data-close="auth-dialog" aria-label="Cerrar">×</button></div>
+    <form id="auth-form">
+      <label id="name-label" hidden>Nombre completo<input id="auth-name" autocomplete="name" maxlength="150"></label>
+      <label>Correo electrónico<input id="auth-email" type="email" autocomplete="email" maxlength="254" required></label>
+      <label>Contraseña<input id="auth-password" type="password" autocomplete="current-password" maxlength="128" required></label>
+      <p id="password-help" class="small muted" hidden>Usa al menos 15 caracteres.</p>
+      <p id="auth-status" role="status" class="notice" hidden></p><button id="auth-submit" type="submit" class="button full">Iniciar sesión</button>
+      <button id="auth-toggle" type="button" class="text-button">¿No tienes cuenta? Regístrate</button>
+    </form>
+  </dialog>
+  <dialog id="booking-dialog" class="dialog booking-dialog" aria-labelledby="booking-title">
+    <div class="dialog-heading"><div><p class="eyebrow">Reserva una cita</p><h2 id="booking-title">Selecciona tu servicio</h2><p id="booking-business" class="muted"></p></div><button class="close" type="button" data-close="booking-dialog" aria-label="Cerrar">×</button></div>
+    <form id="booking-form">
+      <label>Servicio<select id="booking-service" required></select></label><div id="booking-service-info" class="service-preview" hidden aria-live="polite"></div>
+      <label>Profesional<select id="booking-employee" required disabled></select></label>
+      <label>Fecha<input id="booking-date" type="date" required disabled></label><p id="booking-zone" class="small muted"></p>
+      <fieldset id="booking-times" disabled><legend>Horarios disponibles</legend><div id="time-list" class="time-list" aria-live="polite"></div></fieldset>
+      <div id="booking-summary" class="booking-summary" hidden></div><p id="booking-status" class="notice" role="status" hidden></p>
+      <button id="reserve-button" class="button full" type="submit" disabled>Confirmar cita</button>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
